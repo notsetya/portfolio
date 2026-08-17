@@ -1,0 +1,47 @@
+- generic [active] [ref=e1]:
+  - banner [ref=e2]:
+    - generic [ref=e3]:
+      - link "Adhitya Cahyo Setyawan" [ref=e4] [cursor=pointer]:
+        - /url: /
+      - navigation [ref=e5]:
+        - link "Work" [ref=e6] [cursor=pointer]:
+          - /url: /work
+        - link "About" [ref=e7] [cursor=pointer]:
+          - /url: /about
+        - link "Contact" [ref=e8] [cursor=pointer]:
+          - /url: /contact
+        - button "Toggle theme" [ref=e9]
+  - main [ref=e10]:
+    - generic [ref=e11]:
+      - generic [ref=e12]:
+        - paragraph [ref=e13]: Contact
+        - heading "Let's Talk" [level=1] [ref=e14]
+      - generic [ref=e16]:
+        - generic [ref=e17]:
+          - generic [ref=e18]: Send a message
+          - generic [ref=e19]: Tell me about your project — I usually reply within a day.
+        - generic [ref=e21]:
+          - generic [ref=e22]:
+            - generic [ref=e23]: Name
+            - textbox "Name" [ref=e24]:
+              - /placeholder: Your name
+          - generic [ref=e25]:
+            - generic [ref=e26]: Email
+            - textbox "Email" [ref=e27]:
+              - /placeholder: you@example.com
+          - generic [ref=e28]:
+            - generic [ref=e29]: Message
+            - textbox "Message" [ref=e30]:
+              - /placeholder: Tell me about your project…
+          - button "Send Message" [ref=e32]
+  - contentinfo [ref=e33]:
+    - generic [ref=e35]:
+      - paragraph [ref=e36]: Adhitya Cahyo Setyawan
+      - generic [ref=e37]:
+        - link "GitHub" [ref=e38] [cursor=pointer]:
+          - /url: https://github.com/example
+        - link "LinkedIn" [ref=e39] [cursor=pointer]:
+          - /url: https://linkedin.com/in/example
+        - link "Email" [ref=e40] [cursor=pointer]:
+          - /url: mailto:hello@example.com
+  - button "Open Next.js Dev Tools" [ref=e46] [cursor=pointer]

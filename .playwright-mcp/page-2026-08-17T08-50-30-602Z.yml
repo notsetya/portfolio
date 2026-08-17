@@ -1,0 +1,49 @@
+- generic [active] [ref=e1]:
+  - banner [ref=e2]:
+    - generic [ref=e3]:
+      - link "Adhitya Cahyo Setyawan" [ref=e4] [cursor=pointer]:
+        - /url: /
+      - navigation [ref=e5]:
+        - link "Work" [ref=e6] [cursor=pointer]:
+          - /url: /work
+        - link "About" [ref=e7] [cursor=pointer]:
+          - /url: /about
+        - link "Contact" [ref=e8] [cursor=pointer]:
+          - /url: /contact
+        - button "Toggle theme" [ref=e9]
+  - main [ref=e10]:
+    - generic [ref=e12]:
+      - generic [ref=e13]: Available for work
+      - paragraph [ref=e16]: Hello — I am
+      - heading "Fullstack Engineer" [level=1] [ref=e17]
+      - paragraph [ref=e18]: I craft performant, accessible web experiences and design systems — obsessed with the details that turn interfaces into quiet, confident products.
+      - link "View Projects" [ref=e20] [cursor=pointer]:
+        - /url: /work
+    - generic [ref=e21]:
+      - paragraph [ref=e22]: Featured Work
+      - article [ref=e25]:
+        - generic [ref=e26]: "01"
+        - generic [ref=e27]:
+          - heading "Atlas Design System" [level=2] [ref=e28]
+          - generic [ref=e29]:
+            - generic [ref=e30]: React
+            - generic [ref=e31]: TypeScript
+            - generic [ref=e32]: Design Systems
+        - generic [ref=e33]:
+          - link "Code →" [ref=e34] [cursor=pointer]:
+            - /url: https://github.com/example/atlas
+          - link "Live →" [ref=e35] [cursor=pointer]:
+            - /url: https://atlas.example.com
+      - link "View All Projects" [ref=e37] [cursor=pointer]:
+        - /url: /work
+  - contentinfo [ref=e38]:
+    - generic [ref=e40]:
+      - paragraph [ref=e41]: Adhitya Cahyo Setyawan
+      - generic [ref=e42]:
+        - link "GitHub" [ref=e43] [cursor=pointer]:
+          - /url: https://github.com/example
+        - link "LinkedIn" [ref=e44] [cursor=pointer]:
+          - /url: https://linkedin.com/in/example
+        - link "Email" [ref=e45] [cursor=pointer]:
+          - /url: mailto:hello@example.com
+  - button "Open Next.js Dev Tools" [ref=e51] [cursor=pointer]

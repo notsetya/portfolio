@@ -1,0 +1,50 @@
+- generic [active] [ref=f1e1]:
+  - banner [ref=f1e2]:
+    - generic [ref=f1e3]:
+      - link "Adhitya Cahyo Setyawan" [ref=f1e4] [cursor=pointer]:
+        - /url: /
+      - navigation [ref=f1e5]:
+        - link "Work" [ref=f1e6] [cursor=pointer]:
+          - /url: /work
+        - link "About" [ref=f1e7] [cursor=pointer]:
+          - /url: /about
+        - link "Contact" [ref=f1e8] [cursor=pointer]:
+          - /url: /contact
+        - button "Toggle theme" [ref=f1e9]
+  - main [ref=f1e10]:
+    - generic [ref=f1e12]:
+      - generic [ref=f1e13]: Available for work
+      - paragraph [ref=f1e16]: Hello — I am
+      - heading "Fullstack Engineer" [level=1] [ref=f1e17]
+      - paragraph [ref=f1e18]: I craft performant, accessible web experiences and design systems — obsessed with the details that turn interfaces into quiet, confident products.
+      - link "View Projects" [ref=f1e20] [cursor=pointer]:
+        - /url: /work
+    - generic [ref=f1e21]:
+      - paragraph [ref=f1e22]: Featured Work
+      - article [ref=f1e25]:
+        - generic [ref=f1e26]: "01"
+        - generic [ref=f1e27]:
+          - heading "Atlas Design System" [level=2] [ref=f1e28]
+          - generic [ref=f1e29]:
+            - generic [ref=f1e30]: React
+            - generic [ref=f1e31]: TypeScript
+            - generic [ref=f1e32]: Design Systems
+        - generic [ref=f1e33]:
+          - link "Code →" [ref=f1e34] [cursor=pointer]:
+            - /url: https://github.com/example/atlas
+          - link "Live →" [ref=f1e35] [cursor=pointer]:
+            - /url: https://atlas.example.com
+      - link "View All Projects" [ref=f1e37] [cursor=pointer]:
+        - /url: /work
+  - contentinfo [ref=f1e38]:
+    - generic [ref=f1e40]:
+      - paragraph [ref=f1e41]: Adhitya Cahyo Setyawan
+      - generic [ref=f1e42]:
+        - link "GitHub" [ref=f1e43] [cursor=pointer]:
+          - /url: https://github.com/example
+        - link "LinkedIn" [ref=f1e44] [cursor=pointer]:
+          - /url: https://linkedin.com/in/example
+        - link "Email" [ref=f1e45] [cursor=pointer]:
+          - /url: mailto:hello@example.com
+  - button "Open Next.js Dev Tools" [ref=f1e51] [cursor=pointer]
+  - alert [ref=f1e55]

@@ -1,0 +1,8 @@
+[     196ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3000/_next/static/chunks/1cw8_next_dist_1346-sr._.js:776
+[     222ms] [LOG] [HMR] connected @ http://localhost:3000/_next/static/chunks/1cw8_next_dist_1346-sr._.js:776
+[    2071ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/1cw8_next_dist_1346-sr._.js:776
+[    2141ms] [LOG] [Fast Refresh] done in 170ms @ http://localhost:3000/_next/static/chunks/1cw8_next_dist_1346-sr._.js:776
+[   28747ms] [ERROR] WebSocket connection to 'ws://localhost:3000/_next/hmr?id=Vd3r9JSB-3iEVx7v4QMXT' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ http://localhost:3000/_next/static/chunks/1cw8_next_dist_client_20kq_l6._.js:16256
+[   29748ms] [ERROR] WebSocket connection to 'ws://localhost:3000/_next/hmr?id=Vd3r9JSB-3iEVx7v4QMXT' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ http://localhost:3000/_next/static/chunks/1cw8_next_dist_client_20kq_l6._.js:16256
+[   30750ms] [ERROR] WebSocket connection to 'ws://localhost:3000/_next/hmr?id=Vd3r9JSB-3iEVx7v4QMXT' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ http://localhost:3000/_next/static/chunks/1cw8_next_dist_client_20kq_l6._.js:16256
+[   31752ms] [ERROR] WebSocket connection to 'ws://localhost:3000/_next/hmr?id=Vd3r9JSB-3iEVx7v4QMXT' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ http://localhost:3000/_next/static/chunks/1cw8_next_dist_client_20kq_l6._.js:16256
