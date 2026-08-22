@@ -1,6 +1,6 @@
 {
   "version": "6",
-  "dialect": "sqlite",
+  "dialect": "postgres",
   "tables": {
     "users_sessions": {
       "name": "users_sessions",

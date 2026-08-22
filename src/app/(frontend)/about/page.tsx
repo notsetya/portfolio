@@ -3,6 +3,8 @@ import { Badge } from '@/components/ui/badge'
 import { Separator } from '@/components/ui/separator'
 import { getPayloadClient } from '@/lib/get-payload'
 
+import type { Skill, Experience } from '@/payload-types'
+
 const CATEGORIES = ['Frontend', 'Backend', 'Design', 'Tools'] as const
 
 /** Format tanggal Payload (YYYY-MM-DD) jadi "Jun 2022" */
@@ -14,26 +16,35 @@ function formatDate(value?: string | null): string {
 }
 
 export default async function AboutPage() {
-  const payload = await getPayloadClient()
+  let skillDocs: Skill[] = []
+  let experienceDocs: Experience[] = []
 
-  const skills = await payload.find({
-    collection: 'skills',
-    sort: 'name',
-    depth: 0,
-    pagination: false,
-  })
+  try {
+    const payload = await getPayloadClient()
+
+    const skills = await payload.find({
+      collection: 'skills',
+      sort: 'name',
+      depth: 0,
+      pagination: false,
+    })
+    skillDocs = skills.docs
+
+    const experiences = await payload.find({
+      collection: 'experiences',
+      sort: '-startDate',
+      depth: 0,
+      pagination: false,
+    })
+    experienceDocs = experiences.docs
+  } catch (err) {
+    console.warn('[Payload] Could not fetch about page data:', err instanceof Error ? err.message : err)
+  }
 
   const grouped = CATEGORIES.map((category) => ({
     category,
-    items: skills.docs.filter((skill) => skill.category === category),
+    items: skillDocs.filter((skill) => skill.category === category),
   })).filter((group) => group.items.length > 0)
-
-  const experiences = await payload.find({
-    collection: 'experiences',
-    sort: '-startDate',
-    depth: 0,
-    pagination: false,
-  })
 
   return (
     <div className="mx-auto w-full max-w-[1440px] px-5 py-20 md:px-8 lg:px-10 lg:py-40">
@@ -70,7 +81,7 @@ export default async function AboutPage() {
         <p className="text-label-sm uppercase text-muted-foreground">Experience</p>
 
         <div className="mt-8 divide-y">
-          {experiences.docs.map((exp) => (
+          {experienceDocs.map((exp) => (
             <article
               className="flex flex-col gap-4 py-8 md:flex-row md:justify-between md:gap-12"
               key={exp.id}

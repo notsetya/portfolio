@@ -12,6 +12,11 @@ export const getPayloadClient = cache(async () => getPayload({ config: configPro
 
 /** SiteSettings global — dipakai layout, header & footer */
 export const getSiteSettings = cache(async (): Promise<SiteSetting | null> => {
-  const payload = await getPayloadClient()
-  return payload.findGlobal({ slug: 'site-settings', depth: 0 }).catch(() => null)
+  try {
+    const payload = await getPayloadClient()
+    return await payload.findGlobal({ slug: 'site-settings', depth: 0 })
+  } catch (err) {
+    console.warn('[Payload] Could not fetch site settings from DB:', err instanceof Error ? err.message : err)
+    return null
+  }
 })

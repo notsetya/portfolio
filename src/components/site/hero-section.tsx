@@ -11,7 +11,7 @@ import type { Hero } from '@/payload-types'
 import { HeroBackground } from './hero-background'
 
 /** Hero halaman Home — staggered entrance (fade + rise) via Framer Motion */
-export function HeroSection({ hero }: { hero: Hero }) {
+export function HeroSection({ hero }: { hero?: Hero | null }) {
   const reduce = useReducedMotion()
 
   const container: Variants = {
@@ -26,7 +26,11 @@ export function HeroSection({ hero }: { hero: Hero }) {
         show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: 'easeOut' } },
       }
 
-  const profileImage = typeof hero.profileImage === 'object' ? hero.profileImage : null
+  const isAvailableForWork = hero?.isAvailableForWork ?? true
+  const greeting = hero?.greeting ?? 'Hello — I am'
+  const role = hero?.role ?? 'Developer'
+  const shortDescription = hero?.shortDescription ?? ''
+  const profileImage = typeof hero?.profileImage === 'object' ? hero.profileImage : null
 
   return (
     <motion.section
@@ -41,9 +45,9 @@ export function HeroSection({ hero }: { hero: Hero }) {
         <motion.div variants={item}>
           <Badge className="gap-2 px-2.5 py-1 text-label-sm uppercase" variant="outline">
             <span
-              className={`size-1.5 rounded-full ${hero.isAvailableForWork ? 'bg-foreground' : 'bg-muted-foreground'}`}
+              className={`size-1.5 rounded-full ${isAvailableForWork ? 'bg-foreground' : 'bg-muted-foreground'}`}
             />
-            {hero.isAvailableForWork ? 'Available for work' : 'Not available'}
+            {isAvailableForWork ? 'Available for work' : 'Not available'}
           </Badge>
         </motion.div>
 
@@ -51,21 +55,21 @@ export function HeroSection({ hero }: { hero: Hero }) {
           className="mt-10 text-label-sm uppercase text-muted-foreground"
           variants={item}
         >
-          {hero.greeting}
+          {greeting}
         </motion.p>
 
         <motion.h1
           className="mt-4 text-[48px] leading-[52px] font-medium tracking-[-0.02em] md:text-headline-lg"
           variants={item}
         >
-          {hero.role}
+          {role}
         </motion.h1>
 
         <motion.p
           className="mt-6 max-w-xl text-body-lg text-muted-foreground"
           variants={item}
         >
-          {hero.shortDescription}
+          {shortDescription}
         </motion.p>
 
         <motion.div className="mt-10" variants={item}>
@@ -81,7 +85,7 @@ export function HeroSection({ hero }: { hero: Hero }) {
           variants={item}
         >
           <Image
-            alt={profileImage.alt ?? hero.role}
+            alt={profileImage.alt ?? role}
             className="aspect-square w-full object-cover grayscale transition-all duration-500 group-hover:scale-105"
             height={profileImage.height ?? 512}
             priority
