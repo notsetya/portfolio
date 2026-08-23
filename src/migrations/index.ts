@@ -1,15 +1,15 @@
-import * as migration_20260817_073517 from './20260817_073517';
-import * as migration_20260817_080519_add_sitesettings_and_greeting from './20260817_080519_add_sitesettings_and_greeting';
+import * as migration_20260823_035004_initial_postgres_schema from './20260823_035004_initial_postgres_schema';
+import * as migration_20260823_040000_add_contact_rate_limit from './20260823_040000_add_contact_rate_limit';
 
 export const migrations = [
   {
-    up: migration_20260817_073517.up,
-    down: migration_20260817_073517.down,
-    name: '20260817_073517',
+    up: migration_20260823_035004_initial_postgres_schema.up,
+    down: migration_20260823_035004_initial_postgres_schema.down,
+    name: '20260823_035004_initial_postgres_schema'
   },
   {
-    up: migration_20260817_080519_add_sitesettings_and_greeting.up,
-    down: migration_20260817_080519_add_sitesettings_and_greeting.down,
-    name: '20260817_080519_add_sitesettings_and_greeting'
+    up: migration_20260823_040000_add_contact_rate_limit.up,
+    down: migration_20260823_040000_add_contact_rate_limit.down,
+    name: '20260823_040000_add_contact_rate_limit'
   },
 ];

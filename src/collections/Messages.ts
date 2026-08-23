@@ -1,5 +1,6 @@
 import type { CollectionAfterChangeHook, CollectionConfig } from 'payload'
 
+import { rateLimitContact } from '@/hooks/rate-limit-contact'
 import { revalidateAfterChange } from '@/hooks/revalidate'
 
 /** Kirim notifikasi email ke owner saat pesan kontak baru masuk */
@@ -42,6 +43,7 @@ export const Messages: CollectionConfig = {
     delete: ({ req }) => Boolean(req.user),
   },
   hooks: {
+    beforeChange: [rateLimitContact],
     afterChange: [revalidateAfterChange, notifyOnNewMessage],
   },
   fields: [

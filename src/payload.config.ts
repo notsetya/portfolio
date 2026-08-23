@@ -1,3 +1,4 @@
+import fs from 'fs'
 import { postgresAdapter } from '@payloadcms/db-postgres'
 import { nodemailerAdapter } from '@payloadcms/email-nodemailer'
 import { lexicalEditor } from '@payloadcms/richtext-lexical'
@@ -19,6 +20,29 @@ import { SiteSettings } from './globals/SiteSettings'
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
 
+/**
+ * SSL untuk koneksi Postgres:
+ * - Jika sertifikat CA Supabase tersedia di certs/supabase-ca.crt → verifikasi ketat
+ * - Jika tidak (atau DATABASE_SSL=false) → koneksi tetap terenkripsi tanpa verifikasi
+ * Unduh CA: Supabase Dashboard → Project Settings → Database → SSL Configuration
+ */
+const resolveSsl = (): { ca?: string; rejectUnauthorized: boolean } | undefined => {
+  if (process.env.DATABASE_SSL === 'false' || !process.env.DATABASE_URI?.includes('supabase')) {
+    return undefined
+  }
+
+  const caPath = path.resolve(dirname, '../certs/supabase-ca.crt')
+  if (fs.existsSync(caPath)) {
+    return { ca: fs.readFileSync(caPath, 'utf8'), rejectUnauthorized: true }
+  }
+
+  console.warn(
+    '[db] certs/supabase-ca.crt tidak ditemukan — SSL berjalan tanpa verifikasi sertifikat. ' +
+      'Unduh CA dari Supabase Dashboard → Database → SSL Configuration untuk keamanan penuh.',
+  )
+  return { rejectUnauthorized: false }
+}
+
 export default buildConfig({
   admin: {
     user: Users.slug,
@@ -29,11 +53,13 @@ export default buildConfig({
   collections: [Users, Media, Projects, Skills, Experiences, Messages],
   globals: [Hero, SiteSettings],
   editor: lexicalEditor(),
+  // GraphQL tidak dipakai portfolio — kurangi attack surface
+  graphQL: { disable: true },
   email: nodemailerAdapter({
     defaultFromAddress: process.env.SMTP_FROM_ADDRESS || 'onboarding@resend.dev',
     defaultFromName: process.env.SMTP_FROM_NAME || 'Portfolio',
     transportOptions: {
-      host: process.env.SMTP_HOST || 'smtp.resend.com',
+      host: process.env.SMTP_HOST || 'smtp.gmail.com',
       port: Number(process.env.SMTP_PORT || 465),
       secure: Number(process.env.SMTP_PORT || 465) === 465,
       ...(process.env.SMTP_USER && process.env.SMTP_PASS
@@ -75,14 +101,11 @@ export default buildConfig({
     outputFile: path.resolve(dirname, 'payload-types.ts'),
   },
   db: postgresAdapter({
+    // Workflow murni migrasi — dev tidak auto-push schema ke database
+    push: false,
     pool: {
       connectionString: process.env.DATABASE_URI || '',
-      ssl:
-        process.env.DATABASE_SSL === 'true' ||
-        process.env.DATABASE_URI?.includes('supabase') ||
-        process.env.NODE_ENV === 'production'
-          ? { rejectUnauthorized: false }
-          : undefined,
+      ssl: resolveSsl(),
     },
   }),
   sharp,
